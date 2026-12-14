@@ -3,378 +3,460 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jaime Fariña Peña – Aerospace Engineer & Product Analyst</title>
-<meta name="description" content="Interactive CV of Jaime Fariña Peña, aerospace engineer and Product Analyst: requirements, technical documentation, safety and qualification.">
+<meta name="color-scheme" content="light">
+<title>Jaime Fariña Peña – Aerospace Engineer</title>
+<meta name="description" content="Jaime Fariña Peña, aerospace engineer and Product Analyst: requirements, technical documentation, safety and qualification of aeronautical products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f8fb; --card:#ffffff; --text:#2b2f36; --muted:#667085;
-  --accent:#1F3A5F; --accent-soft:#EAEEF4; --line:#dfe4ec;
-}
-:root[data-theme="dark"]{
-  --bg:#0f1520; --card:#171f2d; --text:#e6e9ef; --muted:#9aa5b8;
-  --accent:#7fa6dc; --accent-soft:#1e2a3d; --line:#28344a;
+  color-scheme:light;
+  --bg:#fbf8f3; --sand:#f3e9db; --sky:#dcebf6; --sky2:#c3dcef;
+  --navy:#17283f; --ink:#23324a; --muted:#66748a;
+  --blue:#2c6aa3; --coral:#e07a52; --line:#e5ddd0;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:var(--accent)}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-nav a{text-decoration:none;color:var(--muted);font-size:.9rem;padding:4px 10px;border-radius:6px}
-nav a:hover,nav a.active{background:var(--accent-soft);color:var(--accent)}
-nav .spacer{flex:1}
-button{font:inherit;cursor:pointer}
-.icon-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:.85rem}
-.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
-header.hero{padding:64px 0 40px}
-.hero h1{font-size:clamp(2rem,5vw,2.8rem);margin:0;color:var(--accent);letter-spacing:-.02em}
-.hero .role{font-size:1.2rem;margin:6px 0 18px;color:var(--text)}
-.hero p.lead{max-width:640px;color:var(--muted);font-size:1.05rem;margin:0 0 22px}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;text-decoration:none;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);font-size:.92rem}
-.btn.primary{background:var(--accent);color:var(--bg)}
-:root[data-theme="dark"] .btn.primary{color:#0f1520}
-.btn:hover{opacity:.85}
-section{padding:36px 0}
-h2{font-size:1.4rem;color:var(--accent);margin:0 0 20px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}
-.stat{background:var(--accent-soft);border-radius:10px;padding:14px;text-align:center}
-.stat b{display:block;font-size:1.5rem;color:var(--accent)}
-.stat span{font-size:.82rem;color:var(--muted)}
-/* tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tab{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:.9rem}
-.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-:root[data-theme="dark"] .tab[aria-selected="true"]{color:#0f1520}
-.panel{display:none}
-.panel.show{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-ul{padding-left:1.2em;margin:8px 0}
-li{margin:5px 0}
-li::marker{color:var(--accent)}
-/* timeline */
-.job{position:relative;padding-left:22px;margin-bottom:26px;border-left:2px solid var(--line)}
-.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.job h3{margin:0;font-size:1.1rem}
-.job .meta{color:var(--muted);font-size:.9rem;margin-bottom:6px}
-.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.75rem;padding:2px 9px;border-radius:999px;margin:2px 2px 0 0}
-.workflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;font-size:.88rem}
-.workflow .step{background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:8px}
-.workflow .arrow{color:var(--muted)}
-/* skills */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:5px 13px;border-radius:999px;font-size:.85rem}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0f1520}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.skill{background:var(--card);border:1px solid var(--line);padding:6px 13px;border-radius:8px;font-size:.9rem}
-.skill.hide{display:none}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.small{font-size:.9rem;color:var(--muted)}
-.reveal{opacity:0;transform:translateY(12px);transition:.5s}
-.reveal.in{opacity:1;transform:none}
-footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.85rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--coral)}
+::selection{background:var(--coral);color:#fff}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+p{margin:0 0 1em;max-width:38em}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:400;margin:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--serif);font-size:1.15rem;color:var(--navy);text-decoration:none}
+.top nav{display:flex;gap:26px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+.top nav a:hover,.top nav a.on{color:var(--navy)}
+.top nav a.on{box-shadow:0 2px 0 var(--coral)}
+
+/* hero */
+.hero{position:relative;background:var(--sky);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:76px;padding-bottom:96px;position:relative;z-index:1}
+.eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 16px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.06;letter-spacing:-.02em;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .lead{font-size:1.15rem;max-width:33em;margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.92rem;color:var(--navy)}
+.facts span b{display:block;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.window{justify-self:center;width:260px;height:330px;border-radius:130px;border:8px solid #fff;background:var(--sky2);overflow:hidden;box-shadow:0 18px 40px -18px rgba(23,40,63,.45);display:flex;align-items:center;justify-content:center;position:relative}
+.window::before{content:"JF";font-family:var(--serif);font-size:4rem;color:#fff;opacity:.9}
+.window img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trail{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none}
+
+/* sections */
+main>section{padding:84px 0}
+main>section:nth-of-type(even){background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+main>section .row:last-child,.other .row:last-child{padding-bottom:0}
+.other{padding:84px 0}
+.title{margin-bottom:34px}
+.title h2::before{content:"";display:block;width:44px;height:3px;background:var(--coral);margin-bottom:16px}
+.title h2{font-size:clamp(1.9rem,3.8vw,2.6rem);letter-spacing:-.01em}
+.row{display:grid;grid-template-columns:220px 1fr;gap:12px 48px;padding:0 0 34px}
+.row h3{font-size:1.35rem;line-height:1.25}
+.row .side{font-size:.9rem;color:var(--muted);margin-top:3px}
+.row p{max-width:40em}
+.row p:last-child{margin-bottom:0}
+.flow{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:1rem}
+.flow b{font-weight:400;color:var(--coral);padding:0 4px}
+.intro{max-width:40em;margin-bottom:38px}
+.cv-list{margin:0}
+.cv-list dt{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.cv-list dd{margin:0}
+.job .where{color:var(--muted);font-size:.95rem;margin:0 0 8px}
+.job ul{margin:0;padding-left:1.1em}
+.job li{margin:5px 0;max-width:42em}
+.job li::marker{color:var(--coral)}
+.job.minor{font-size:.96rem}
+.job.minor h3{font-size:1.15rem}
+.sub{font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.item{margin-bottom:20px}
+.item b{font-weight:600;color:var(--navy)}
+.item .d{display:block;font-size:.88rem;color:var(--muted)}
+.item p{font-size:.96rem;margin:4px 0 0}
+.langline{margin-top:10px}
+.langline b{font-weight:600;color:var(--navy)}
+
+/* experience timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:12px;bottom:0;border-left:2px dashed var(--sky2)}
+.tl .row.job{position:relative}
+.tl .row.job::after{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.tl .row.job:first-child::after{background:var(--coral);border-color:var(--coral)}
+
+/* optional logos: add files in images/logos/ (upv.png, upm.png, centum.png, utingal.png, navya.png) */
+.logo{display:block;height:34px;width:auto;max-width:150px;object-fit:contain;margin-top:14px;filter:grayscale(1);opacity:.8}
+
+/* education hierarchy */
+.degree{display:grid;grid-template-columns:220px 1fr;gap:12px 48px;padding:0 0 34px}
+.degree .yrs{font-family:var(--serif);font-size:1.2rem;color:var(--blue);padding-top:6px}
+.degree h3{font-size:1.65rem;line-height:1.2;margin-bottom:4px}
+.degree .uni{font-weight:600;color:var(--blue);margin:0 0 8px}
+.degree p{max-width:38em}
+.degree.minor h3{font-size:1.25rem}
+.degree.minor .yrs{font-size:1.05rem;padding-top:3px}
+.more{margin-top:14px;padding-top:34px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:34px 48px}
+.more h4{font-family:var(--serif);font-weight:400;font-size:1.05rem;color:var(--muted);margin:0 0 12px}
+.more ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+.more li{margin:0 0 10px;line-height:1.4}
+.more li span{display:block;font-size:.8rem;color:var(--muted)}
+.stack{font-size:.85rem;color:var(--blue);font-weight:500}
+
+/* off the clock */
+.beyond{background:var(--sand);padding:84px 0 90px}
+.beyond section{padding:0}
+.story .big{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.25;color:var(--navy);max-width:20em;margin:0 0 .6em}
+.story .big em{color:var(--coral)}
+.story p{font-size:1.05rem}
+.hob{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px;margin-top:44px}
+.hob h3{font-size:1.35rem}
+.hob .tag2{display:block;font-size:.88rem;color:var(--coral);margin:1px 0 8px}
+.hob p{font-size:1rem;margin:0}
+.favs{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
+.favs h3{font-size:1.35rem;margin-bottom:6px}
+.favs p{margin:0 0 4px;font-size:1.02rem}
+.favs p i{color:var(--muted)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.pics img{width:100%;height:230px;object-fit:cover;display:block}
+
+/* contact */
+.contact{background:var(--navy);color:#dbe5f2;padding:76px 0 40px}
+.contact .title h2{color:#fff}
+.contact a{color:#fff}
+.contact a:hover{color:#ffb596}
+.contact a.big{font-family:var(--serif);font-size:clamp(1.5rem,4.2vw,2.6rem);display:inline-block;margin:2px 0 22px;text-decoration-color:var(--coral)}
+.contact .row{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.98rem}
+.contact footer{margin-top:60px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:.82rem;color:#8ea2bd}
+
+/* printing disabled: this page is not meant to be printed, the PDF CV is */
 @media print{
-  nav,.icon-btn,.filters,.tabs{display:none}
-  .panel{display:block!important}
-  .reveal{opacity:1;transform:none}
-  body{background:#fff;color:#000}
-  .card{break-inside:avoid}
+  body *{display:none!important}
+  body::after{content:"This page is not meant to be printed. Please use the PDF version of the CV.";display:block;font:16px sans-serif;padding:40px}
 }
-@media (prefers-reduced-motion:reduce){.reveal{transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:820px){
+  .top nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:80px;gap:30px}
+  .window{width:190px;height:240px;border-radius:95px;order:-1;justify-self:start}
+  .row,.degree{grid-template-columns:1fr;gap:4px;padding-bottom:30px}
+  .more{grid-template-columns:1fr;gap:26px}
+  .tl{padding-left:30px}
+  .tl .row.job::after{left:-30px}
+  .two,.hob,.favs{grid-template-columns:1fr;gap:28px}
+  .pics{grid-template-columns:1fr}
+  main>section,.other{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a href="#about">About</a>
-    <a href="#centum">What I do</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-    <span class="spacer"></span>
-    <button class="icon-btn" id="print" title="Print or save as PDF">Print / PDF</button>
-    <button class="icon-btn" id="theme" title="Switch light/dark theme">Theme</button>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Jaime Fariña Peña</h1>
-    <div class="role">Aerospace Engineer | Product Analyst</div>
-    <p class="lead">I help build aeronautical products from the first customer request to the final qualification test: requirements, technical documentation, safety analysis and equipment qualification.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:j.farina.p@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/jaime-fari%C3%B1a-pe%C3%B1a-279565206/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="tel:+34653443251">+34 653 443 251</a>
-    </div>
+    <a class="brand" href="#top">Jaime Fariña Peña</a>
+    <nav id="nav">
+      <a href="#work">What I do</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#itskills">Skills</a>
+      <a href="#beyond">Off the clock</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-
-<section id="about" class="reveal">
-  <h2>About</h2>
-  <div class="card">
-    <p>I'm an aerospace engineer working as a Product Analyst at Centum, in Vigo. My work sits between product, engineering and certification: I turn customer needs into clear requirements, I write and automate technical documentation, and I support the safety and qualification of aeronautical equipment.</p>
-    <p>I work every day with marketing, sales, development, support and V&amp;V, so I enjoy being the link between teams. I like clear, traceable work and automating anything repetitive.</p>
-    <div class="stats">
-      <div class="stat"><b id="yrs">2+</b><span>years at Centum</span></div>
-      <div class="stat"><b>4</b><span>areas of work</span></div>
-      <div class="stat"><b>2</b><span>engineering degrees</span></div>
-      <div class="stat"><b>3</b><span>languages</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="centum" class="reveal">
-  <h2>What I do at Centum</h2>
-  <p class="small">My role is cross-functional. Select an area to see the details.</p>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-p="p1">Product management</button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p2">Requirements</button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p3">Technical documentation</button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p4">Safety</button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p5">Qualification</button>
-  </div>
-  <div class="card">
-    <div class="panel show" id="p1">
-      <h3>Product management</h3>
-      <p>I act as a product owner / product manager for the product line.</p>
-      <ul>
-        <li>Analyse feature requests coming from customers and from internal teams.</li>
-        <li>Discuss the feasibility of each feature with the departments involved.</li>
-        <li>Prioritise the features and group them into change requests.</li>
-        <li>Developer tasks hang from each change request, adapted to what the analysis showed was feasible.</li>
-      </ul>
-      <div class="workflow">
-        <span class="step">Feature request</span><span class="arrow">→</span>
-        <span class="step">Analysis &amp; feasibility</span><span class="arrow">→</span>
-        <span class="step">Priority &amp; grouping</span><span class="arrow">→</span>
-        <span class="step">Change request</span><span class="arrow">→</span>
-        <span class="step">Developer tasks</span>
+<div class="hero" id="top">
+  <svg class="trail" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 130 C 250 120, 420 40, 700 62 S 1060 120, 1230 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Aerospace engineer · Product Analyst</p>
+      <h1>I turn complex technical needs into <em>clear, reliable products.</em></h1>
+      <p class="lead">I'm an aerospace engineer at Centum, in Vigo. I work where product, engineering and certification meet: requirements, technical documentation, safety analysis and equipment qualification.</p>
+      <div class="facts">
+        <span><b>Role</b>Product Analyst</span>
+        <span><b>Company</b>Centum</span>
+        <span><b>Base</b>Vigo, Spain</span>
+        <span><b>Since</b>Nov 2024</span>
       </div>
     </div>
-    <div class="panel" id="p2">
-      <h3>Requirements and mockups</h3>
+    <!-- Add your photo as images/foto.jpg. If the file is missing, the initials stay. -->
+    <div class="window"><img src="images/foto.jpg" alt="Jaime Fariña Peña" onerror="this.remove()"></div>
+  </div>
+</div>
+
+<main>
+
+<section id="work"><div class="wrap">
+  <div class="title"><h2>What I do</h2></div>
+  <p class="intro">My job is spread across several areas, and I'm in constant contact with marketing, sales, development, support and V&amp;V.</p>
+
+  <div class="row">
+    <h3>Product management</h3>
+    <div>
+      <p>Feature requests reach me from customers and from inside the company. I check with every department a request touches whether it is feasible, give it a priority, and group related ones into change requests. The developers' tasks hang from each change request, adapted to what the analysis showed was possible.</p>
+      <p class="flow">Feature request <b>→</b> feasibility <b>→</b> priority and grouping <b>→</b> change request <b>→</b> developer tasks</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h3>Requirements and mockups</h3>
+    <p>For every new functionality in a change request I write the requirements, keeping traceability from high-level needs down to detailed specifications in IBM DOORS Next Generation. Often I also build HTML mockups, so developers see exactly what product is asking for.</p>
+  </div>
+
+  <div class="row">
+    <h3>Technical documentation</h3>
+    <p>I create and maintain documents for customers and for internal use: manuals, declarations, analyses. Almost all of it is automated in LaTeX, with macros and custom commands, so documents stay consistent and are quick to update.</p>
+  </div>
+
+  <div class="row">
+    <h3>Safety</h3>
+    <p>The products are aeronautical, so safety documents and analyses are a big part of the work: Fault Tree Analysis (FTA), MTBF and RAMS (reliability, availability, maintainability, safety), plus EMI and equipment risk analysis in aircraft environments. Everything follows aeronautical standards, to support airworthiness and certification.</p>
+  </div>
+
+  <div class="row">
+    <h3>Qualification</h3>
+    <p>I created the qualification plan for a programme with Airbus. I work with qualification standards such as DO-160G and the MIL-STD standards for RF, write the Qualification Test Procedures following them and adapting them to our equipment, and visit and work with test laboratories (Dekra, CTAG, AppPlus).</p>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="title"><h2>Experience</h2></div>
+
+  <div class="tl">
+<div class="row job">
+    <div><h3>Product Analyst</h3><div class="side">Nov 2024 – present</div><img class="logo" src="images/logos/centum.png" alt="Centum" onerror="this.remove()"></div>
+    <div>
+      <p class="where">Centum · Vigo, Galicia · full time, on site</p>
       <ul>
-        <li>Write the requirements for each new functionality created through a change request.</li>
-        <li>Keep traceability from high-level needs down to detailed specifications, using IBM DOORS Next Generation.</li>
-        <li>Build HTML mockups so developers understand what product is asking for.</li>
+        <li>Product management, requirements, technical documentation, safety and qualification of aeronautical products (see above).</li>
+        <li>Daily work with marketing, sales, development, support and V&amp;V, in English.</li>
       </ul>
-      <span class="tag">DOORS Next Generation</span><span class="tag">Requirements Engineering</span><span class="tag">Mockups</span>
     </div>
-    <div class="panel" id="p3">
-      <h3>Technical documentation</h3>
+  </div>
+
+  <div class="row job minor">
+    <div><h3>Aeronautical Project Engineer</h3><div class="side">Intern · Jun 2024 – Aug 2024</div><img class="logo" src="images/logos/utingal.png" alt="Utingal" onerror="this.remove()"></div>
+    <div>
+      <p class="where">Utingal · Tui, Galicia</p>
       <ul>
-        <li>Create and maintain documentation for customers and for internal use: manuals, declarations, analyses and more.</li>
-        <li>Automated the documentation workflow in LaTeX. Everything is defined with macros and custom commands, so documents are consistent and quick to update.</li>
+        <li>Reviewed customer RFQs and RFPs (including Airbus), with technical evaluation and cost and time estimates.</li>
+        <li>Followed up projects and coordinated communication between departments.</li>
+        <li>Ran tests on composite materials following the test plan.</li>
+        <li>Worked with Excel and CATIA V5.</li>
       </ul>
-      <span class="tag">LaTeX</span><span class="tag">Automation</span><span class="tag">Manuals</span>
     </div>
-    <div class="panel" id="p4">
-      <h3>Safety</h3>
-      <p>Our products are aeronautical, so safety documents and analyses are a big part of the job.</p>
+  </div>
+
+  <div class="row job minor">
+    <div><h3>Operations Engineer</h3><div class="side">Intern · Oct 2021 – Jun 2022</div><img class="logo" src="images/logos/navya.png" alt="Navya Solutions" onerror="this.remove()"></div>
+    <div>
+      <p class="where">Navya Solutions · Madrid</p>
       <ul>
-        <li>Fault Tree Analysis (FTA).</li>
-        <li>MTBF and RAMS (Reliability, Availability, Maintainability, Safety) analyses.</li>
-        <li>EMI analysis and equipment risk analysis in aircraft environments.</li>
-        <li>Work done following aeronautical standards, to support airworthiness and certification.</li>
+        <li>Designed EOSID procedures (Engine Out Standard Instrument Departure) and carried out obstacle analysis.</li>
+        <li>Reviewed AIRAC amendments for airports in Spain, Portugal, France, Italy, Belgium and Morocco.</li>
+        <li>Performance studies for Embraer E195 and ATR72.</li>
+        <li>Coordinated with airlines such as Binter Canarias and Canaryfly.</li>
       </ul>
-      <span class="tag">FTA</span><span class="tag">MTBF</span><span class="tag">RAMS</span><span class="tag">Airworthiness</span>
     </div>
-    <div class="panel" id="p5">
-      <h3>Qualification</h3>
+  </div>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <div class="title"><h2>Education</h2></div>
+
+  <div class="degrees">
+    <article class="degree">
+      <div class="yrs">2022 – 2024<img class="logo" src="images/logos/upv.png" alt="Universitat Politècnica de València" onerror="this.remove()"></div>
+      <div>
+        <h3>MSc in Aeronautical Engineering</h3>
+        <p class="uni">Universitat Politècnica de València</p>
+        <p>Focus on aeroengines, aircraft modelling and design, air navigation and airports.</p>
+      </div>
+    </article>
+    <article class="degree">
+      <div class="yrs">2017 – 2022<img class="logo" src="images/logos/upm.png" alt="Universidad Politécnica de Madrid" onerror="this.remove()"></div>
+      <div>
+        <h3>BSc in Aerospace Engineering</h3>
+        <p class="uni">Universidad Politécnica de Madrid</p>
+        <p>Specialisation in Aerospace Vehicles.</p>
+      </div>
+    </article>
+    <article class="degree minor">
+      <div class="yrs">2017</div>
+      <div>
+        <h3>High school diploma with honours</h3>
+        <p class="uni">Galicia</p>
+        <p>Matrícula de Honor, awarded to the top 5% of students in the school.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="more">
+    <div>
+      <h4>Courses</h4>
       <ul>
-        <li>Created the qualification plan for a programme with Airbus.</li>
-        <li>Understand and apply qualification standards such as DO-160G and the MIL-STD standards for RF.</li>
-        <li>Write Qualification Test Procedures following the standards and adapted to our equipment.</li>
-        <li>Visit and work with test laboratories (Dekra, CTAG, AppPlus).</li>
+        <li>Introduction to CATIA V5<span>UPM</span></li>
+        <li>Introduction to UAVs, 30 h<span>UPM</span></li>
       </ul>
-      <span class="tag">DO-160G</span><span class="tag">MIL-STD</span><span class="tag">Test procedures</span><span class="tag">Airbus</span>
     </div>
-  </div>
-</section>
-
-<section id="experience" class="reveal">
-  <h2>Experience</h2>
-
-  <div class="job">
-    <h3>Product Analyst · Centum</h3>
-    <div class="meta">Nov 2024 – present · Vigo, Galicia</div>
-    <p>Cross-functional role covering product management, requirements, technical documentation, safety and qualification of aeronautical products. Constant contact with marketing, sales, development, support and V&amp;V, working in English.</p>
-    <span class="tag">Requirements</span><span class="tag">LaTeX</span><span class="tag">FTA / RAMS</span><span class="tag">DO-160G</span><span class="tag">Part 21 EASA</span>
-  </div>
-
-  <div class="job">
-    <h3>Aeronautical Project Engineer (Intern) · Utingal</h3>
-    <div class="meta">Jun 2024 – Aug 2024 · Tui, Galicia</div>
-    <ul>
-      <li>Reviewed customer RFQs and RFPs (including Airbus), with technical evaluation and cost and time estimates.</li>
-      <li>Followed up projects and coordinated communication between departments.</li>
-      <li>Ran tests on composite materials following the test plan.</li>
-      <li>Worked with Excel and CATIA V5.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <h3>Operations Engineer (Intern) · Navya Solutions</h3>
-    <div class="meta">Oct 2021 – Jun 2022 · Madrid</div>
-    <ul>
-      <li>Designed EOSID procedures (Engine Out Standard Instrument Departure) and carried out obstacle analysis.</li>
-      <li>Reviewed AIRAC amendments for airports in Spain, Portugal, France, Italy, Belgium and Morocco.</li>
-      <li>Performance studies for Embraer E195 and ATR72.</li>
-      <li>Coordinated with airlines such as Binter Canarias and Canaryfly.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="skills" class="reveal">
-  <h2>Skills</h2>
-  <div class="filters" id="filters">
-    <button class="chip" aria-pressed="true" data-f="all">All</button>
-    <button class="chip" aria-pressed="false" data-f="req">Requirements &amp; docs</button>
-    <button class="chip" aria-pressed="false" data-f="safe">Safety &amp; qualification</button>
-    <button class="chip" aria-pressed="false" data-f="code">Data &amp; programming</button>
-    <button class="chip" aria-pressed="false" data-f="eng">Engineering &amp; simulation</button>
-  </div>
-  <div class="skills" id="skills-list">
-    <span class="skill" data-c="req">IBM DOORS Next Generation</span>
-    <span class="skill" data-c="req">Requirements Engineering</span>
-    <span class="skill" data-c="req">LaTeX</span>
-    <span class="skill" data-c="req">Jira</span>
-    <span class="skill" data-c="req">VS Code</span>
-    <span class="skill" data-c="req">Office</span>
-    <span class="skill" data-c="safe">FTA</span>
-    <span class="skill" data-c="safe">MTBF / RAMS</span>
-    <span class="skill" data-c="safe">EMI</span>
-    <span class="skill" data-c="safe">DO-160G</span>
-    <span class="skill" data-c="safe">MIL-STD</span>
-    <span class="skill" data-c="safe">Part 21 EASA</span>
-    <span class="skill" data-c="code">Python</span>
-    <span class="skill" data-c="code">MATLAB</span>
-    <span class="skill" data-c="code">Simulink</span>
-    <span class="skill" data-c="code">Java</span>
-    <span class="skill" data-c="code">Excel</span>
-    <span class="skill" data-c="eng">CATIA V5</span>
-    <span class="skill" data-c="eng">ANSYS</span>
-    <span class="skill" data-c="eng">STAR-CCM+</span>
-    <span class="skill" data-c="eng">SolidWorks</span>
-    <span class="skill" data-c="eng">GMAT</span>
-    <span class="skill" data-c="eng">ESAComp</span>
-    <span class="skill" data-c="eng">AutoCAD</span>
-  </div>
-  <p class="small" style="margin-top:18px"><b>Languages:</b> Spanish (native) · Galician (native) · English (C1)</p>
-</section>
-
-<section id="education" class="reveal">
-  <h2>Education and certifications</h2>
-  <div class="grid2">
-    <div class="card">
-      <h3 style="margin-top:0">Education</h3>
-      <p><b>MSc in Aeronautical Engineering</b><br><span class="small">Universitat Politècnica de València · 2022 – 2024</span><br>Focus on aeroengines, aircraft modelling and design, air navigation and airports. Final project: Simulation of Drone Swarm Behavior (9/10).</p>
-      <p><b>BSc in Aerospace Engineering</b><br><span class="small">Universidad Politécnica de Madrid · 2017 – 2022</span><br>Specialisation in Aerospace Vehicles. Final project: Economic Impact of Space Tourism (9.3/10).</p>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0">Certifications</h3>
+    <div>
+      <h4>Certifications</h4>
       <ul>
-        <li>Approval of Aircraft Equipment Installation – SENASA (Feb 2026)</li>
-        <li>IBM ELM Requirements and Test Management, DOORS Next Generation – Grupo ULMA (Jan 2026)</li>
-        <li>Drone Pilot Certificate A1/A3 – AESA (Jun 2025, valid until Jun 2030)</li>
-        <li>Requirements Engineering (IREB/INCOSE) – Udemy (May 2025)</li>
+        <li>Approval of Aircraft Equipment Installation<span>SENASA · Feb 2026</span></li>
+        <li>IBM ELM Requirements and Test Management<span>Grupo ULMA · Jan 2026</span></li>
+        <li>Drone Pilot Certificate A1/A3<span>AESA · Jun 2025, valid until Jun 2030</span></li>
+        <li>Requirements Engineering (IREB/INCOSE)<span>Udemy · May 2025</span></li>
       </ul>
-      <p class="small">Courses: Introduction to CATIA V5; Introduction to UAVs (30 h), both with UPM.</p>
+    </div>
+    <div>
+      <h4>Languages</h4>
+      <ul>
+        <li>Spanish<span>Native</span></li>
+        <li>Galician<span>Native</span></li>
+        <li>English<span>C1, full professional proficiency</span></li>
+      </ul>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <h3 style="margin-top:0">Beyond work</h3>
-    <p>Guitar and music theory (12 years of study, including composition) and tennis (playing tournaments since 2013).</p>
-  </div>
-</section>
+</div></section>
 
-<section id="contact" class="reveal">
-  <h2>Contact</h2>
-  <div class="card">
-    <p>Open to new opportunities in product, requirements, safety or certification roles in aerospace.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:j.farina.p@gmail.com">j.farina.p@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/jaime-fari%C3%B1a-pe%C3%B1a-279565206/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="tel:+34653443251">+34 653 443 251</a>
+<section id="projects"><div class="wrap">
+  <div class="title"><h2>Projects</h2></div>
+
+  <div class="row">
+    <div><h3>Simulation of Drone Swarm Behavior</h3><div class="side">Master's final project (TFM) · UPV · Sep 2024 · Graded 9/10</div></div>
+    <div>
+      <p>A study of drone swarms in two parts. The first is a literature review of their history and classification and of the main challenges they face, such as safety, privacy and electromagnetic interference.</p>
+      <p>The second part is experimental. I implemented the Olfati-Saber and Vasarhelyi swarm algorithms in MATLAB and ran 18 simulations with 10, 20 and 35 drones under different parameters, then analysed the results to find the best settings. The project also includes a cost estimate.</p>
+      <p class="stack">MATLAB · swarm algorithms · simulation</p>
     </div>
-    <p class="small" style="margin-bottom:0">Based in Vigo, Galicia, Spain.</p>
   </div>
-</section>
+
+  <div class="row">
+    <div><h3>Economic Impact of Space Tourism</h3><div class="side">Bachelor's final project (TFG) · UPM · Sep 2022 · Graded 9.3/10</div></div>
+    <div>
+      <p>A study of space tourism from its beginnings to today, focused on SpaceX, Blue Origin and, in more depth, Virgin Galactic. The theoretical framework covers the development phases of space tourism, demand studies, the space economy from the Cold War to New Space, environmental impact, regulation and the Sustainable Development Goals.</p>
+      <p>The company analysis covers the missions and vehicles of each one, Porter's five forces, financing and economic data, and a risk analysis of Virgin Galactic that includes a comparison with aviation and an analogy with supersonic flight.</p>
+      <p class="stack">Market analysis · regulation · financial analysis</p>
+    </div>
+  </div>
+  <!-- Other projects of interest: copy one of the blocks above. -->
+</div></section>
+
+<section id="itskills"><div class="wrap">
+  <div class="title"><h2>IT Skills</h2></div>
+  <div class="row"><h3>Requirements and docs</h3><p>IBM DOORS Next Generation, LaTeX, Jira, VS Code, Office</p></div>
+  <div class="row"><h3>Programming and data</h3><p>Python, MATLAB, Simulink, Java, Excel</p></div>
+  <div class="row"><h3>Engineering and simulation</h3><p>CATIA V5, ANSYS, STAR-CCM+, SolidWorks, GMAT, ESAComp, AutoCAD</p></div>
+  <div class="row"><h3>Standards and analyses</h3><p>FTA, MTBF / RAMS, EMI, DO-160G, MIL-STD, Part 21 EASA</p></div>
+</div></section>
+
+<section id="softskills"><div class="wrap">
+  <div class="title"><h2>Soft Skills</h2></div>
+  <div class="row"><h3>Working across teams</h3><p>My role means constant contact with marketing, sales, development, support and V&amp;V. I like being the link between them and turning a complex technical need into clear, traceable work.</p></div>
+  <div class="row"><h3>Organisation and priorities</h3><p>I analyse requests, decide what comes first and group the work so developers get clear tasks.</p></div>
+  <div class="row"><h3>Problem solving</h3><p>I enjoy finding the practical way through a technical problem, and automating whatever is repetitive.</p></div>
+  <div class="row"><h3>Curiosity and learning</h3><p>I like to understand how things work and keep learning: new tools, new standards, new areas of the product.</p></div>
+</div></section>
 
 </main>
 
-<footer>© <span id="year"></span> Jaime Fariña Peña</footer>
+<div class="beyond" id="beyond">
+  <div class="wrap">
+  <section class="story">
+    <div class="title"><h2>Off the clock</h2></div>
+
+    <p class="big">It started with <em>cardboard boxes.</em></p>
+    <p>As a kid I couldn't see an empty box without wanting to cut it up and invent something with it. Crafts were my main hobby, and I raided every box in the house. Looking back, that's pretty much engineering: taking an idea and making it real. I just upgraded the cardboard.</p>
+    <p>I was born in Vigo, with family from O Grove on my mum's side and from Cambados on my dad's. Galician all the way down, then.</p>
+
+    <div class="hob">
+      <div>
+        <h3>Tennis</h3><span class="tag2">since I was 8</span>
+        <p>I've played since I was eight, and as a teenager I even gave lessons. These days it's friendly matches whenever my friends and I can find a free court.</p>
+      </div>
+      <div>
+        <h3>Guitar</h3><span class="tag2">since I was 6, lessons until 20</span>
+        <p>Fourteen years of lessons gave me the theory and the technique, and a few "almost bands" along the way. My favourite thing is still the simplest: plug into a good amp, improvise, and let the music go wherever it wants. It's the best stress release I know.</p>
+      </div>
+      <div>
+        <h3>Gym</h3><span class="tag2">the regular one</span>
+        <p>Not glamorous, just consistent. It keeps me active and keeps my head clear after a day of requirements.</p>
+      </div>
+      <div>
+        <h3>Football</h3><span class="tag2">pickup games with friends</span>
+        <p>No league, no tactics, no referee we all agree with. Just a pitch and good company.</p>
+      </div>
+    </div>
+
+    <div class="favs">
+      <div>
+        <h3>Favourite place</h3>
+        <p>The beaches of the Ría de Aldán, <i>best when they're not crowded.</i></p>
+      </div>
+      <div>
+        <h3>On repeat, forever</h3>
+        <p><i>La ley innata</i>, Extremoduro</p>
+        <p><i>Room on Fire</i>, The Strokes</p>
+      </div>
+    </div>
+
+    <!-- Optional photos: add images/aldan.jpg, images/guitar.jpg, images/tennis.jpg. A missing file just disappears. -->
+    <div class="pics">
+      <img src="images/aldan.jpg" alt="Ría de Aldán" onerror="this.remove()">
+      <img src="images/guitar.jpg" alt="Guitar" onerror="this.remove()">
+      <img src="images/tennis.jpg" alt="Tennis" onerror="this.remove()">
+    </div>
+  </section>
+  </div>
+</div>
+
+<section class="other" id="other"><div class="wrap">
+  <div class="title"><h2>Other information</h2></div>
+  <div class="row"><h3>Driving licence</h3><p>Class B, since 2018.</p></div>
+  <div class="row"><h3>Availability</h3><p>Available to travel.</p></div>
+</div></section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <div class="title"><h2>Let's talk</h2></div>
+    <p>I'm open to new opportunities in product, requirements, safety or certification roles in aerospace.</p>
+    <a class="big" href="mailto:j.farina.p@gmail.com">j.farina.p@gmail.com</a>
+    <div class="row">
+      <a href="https://www.linkedin.com/in/jaime-fari%C3%B1a-pe%C3%B1a-279565206/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="tel:+34653443251">+34 653 443 251</a>
+      <span>Vigo, Galicia, Spain</span>
+    </div>
+    <footer>Jaime Fariña Peña · <span id="year"></span></footer>
+  </div>
+</div>
 
 <script>
 (function(){
-  var root=document.documentElement;
-  // Theme (respects system preference, remembers choice when possible)
-  var saved=null;
-  try{saved=localStorage.getItem('theme')}catch(e){}
-  var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme',dark?'dark':'light');
-  document.getElementById('theme').addEventListener('click',function(){
-    dark=!dark;
-    root.setAttribute('data-theme',dark?'dark':'light');
-    try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
-  });
-  document.getElementById('print').addEventListener('click',function(){window.print()});
-
-  // Years at Centum (started Nov 2024)
-  var now=new Date(), start=new Date(2024,10,1);
-  var yrs=Math.floor((now-start)/(365.25*24*3600*1000));
-  if(yrs>=1) document.getElementById('yrs').textContent=yrs+'+';
-  document.getElementById('year').textContent=now.getFullYear();
-
-  // Centum tabs
-  var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){
-      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
-      panels.forEach(function(p){p.classList.remove('show')});
-      t.setAttribute('aria-selected','true');
-      document.getElementById(t.dataset.p).classList.add('show');
-    });
-  });
-
-  // Skill filters
-  var chips=document.querySelectorAll('.chip'), skills=document.querySelectorAll('.skill');
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
-      c.setAttribute('aria-pressed','true');
-      skills.forEach(function(s){
-        s.classList.toggle('hide',c.dataset.f!=='all'&&s.dataset.c!==c.dataset.f);
-      });
-    });
-  });
-
-  // Reveal on scroll
-  var items=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-    },{threshold:.08});
-    items.forEach(function(i){io.observe(i)});
-  }else{items.forEach(function(i){i.classList.add('in')})}
-
-  // Active nav link
-  var links=document.querySelectorAll('nav a[href^="#"]');
-  window.addEventListener('scroll',function(){
-    var pos=window.scrollY+120, cur=null;
-    links.forEach(function(l){
-      var s=document.querySelector(l.getAttribute('href'));
-      if(s&&s.offsetTop<=pos)cur=l;
-    });
-    links.forEach(function(l){l.classList.toggle('active',l===cur)});
+  document.getElementById('year').textContent=new Date().getFullYear();
+  var links=document.querySelectorAll('#nav a'),
+      secs=[].map.call(links,function(l){return document.querySelector(l.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+140,cur=-1;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(l,i){l.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // block the print shortcut as a courtesy (the print stylesheet above also blanks the page)
+  window.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&(e.key==='p'||e.key==='P'))e.preventDefault();
   });
 })();
 </script>
